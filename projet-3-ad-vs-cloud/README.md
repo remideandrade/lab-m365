@@ -1,6 +1,6 @@
 # Projet 3 : Active Directory sur site ou Entra ID et Intune dans le cloud ?
 
-**Où j'en suis :** la partie sur site est montée et le comparatif est rédigé. Les captures d'écran de l'Active Directory, puis la partie cloud (projets 1 et 2), viendront compléter le tout.
+**Où j'en suis :** la partie sur site est montée, avec ses captures d'écran, et le comparatif est rédigé. La partie cloud (projets 1 et 2) viendra le compléter.
 
 ## L'idée en deux phrases
 
@@ -52,6 +52,30 @@ Set-ADDefaultDomainPasswordPolicy -Identity lab.local -MinPasswordLength 12 -Com
 
 Les mots de passe sont saisis à la main quand une commande les demande : ils ne sont écrits dans aucun script, ni ici.
 
+## Captures d'écran
+
+Voilà ce que ça donne à l'écran, sur le serveur `dc-lab`.
+
+**Les services Active Directory tournent et le domaine existe.** Les cinq services du contrôleur de domaine sont démarrés, et le domaine `lab.local` est au niveau fonctionnel Windows Server 2025.
+
+![Services Active Directory et informations du domaine](captures/01-services-ad-et-domaine.jpg)
+
+**L'unité d'organisation Lab.** Deux utilisateurs de test (Alice côté Support, Bob côté Direction) et les deux groupes de sécurité.
+
+![Utilisateurs et groupes de l'unité Lab](captures/02-utilisateurs-et-groupes.jpg)
+
+**La GPO est liée à l'unité Lab.** Le lien est activé, et la stratégie s'applique aux utilisateurs authentifiés.
+
+![GPO-Restrictions-Lab liée à l'unité Lab](captures/03-gpo-liee-a-lab.jpg)
+
+**Ce que fait la GPO.** Elle interdit l'accès au panneau de configuration et aux Paramètres de Windows pour les utilisateurs de l'unité.
+
+![Paramètres de la GPO](captures/04-gpo-parametres.jpg)
+
+**La politique de mot de passe du domaine.** 12 caractères minimum, complexité obligatoire, expiration au bout de 42 jours.
+
+![Politique de mot de passe du domaine](captures/05-politique-mot-de-passe.jpg)
+
 ## Ce qui m'a fait réfléchir
 
 - **Le clavier.** Mon clavier est un suisse romand (QWERTZ), mais la console de la machine virtuelle et Windows attendaient de l'AZERTY français. Résultat : ce que je tapais n'était pas ce qui arrivait dans la machine, mots de passe compris. La leçon : toujours tester le clavier dans le Bloc-notes avant de saisir quoi que ce soit d'important.
@@ -63,10 +87,6 @@ Les mots de passe sont saisis à la main quand une commande les demande : ils ne
 
 > Active Directory, c'est l'annuaire de l'entreprise hébergé sur nos propres serveurs, et on règle les postes avec des GPO. Entra ID et Intune font le même genre de travail dans le cloud : les comptes sont gérés par Microsoft, et on règle et contrôle les postes par internet, où qu'ils soient. Dans la vraie vie, beaucoup d'entreprises ont les deux en même temps, et savoir passer de l'un à l'autre fait partie du métier.
 
-## Captures d'écran
-
-À venir dans le dossier `captures/` : le gestionnaire de serveur avec le rôle AD DS, les utilisateurs et groupes de l'unité `Lab`, la GPO liée à l'unité, et la politique de mot de passe.
-
 ## La suite
 
-J'ajoute les captures de l'Active Directory, puis je fais les projets 1 et 2 côté cloud pour pouvoir comparer sur du concret.
+Je passe maintenant aux projets 1 et 2 côté cloud, pour pouvoir comparer sur du concret.
