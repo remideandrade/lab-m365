@@ -20,7 +20,7 @@ Pendant longtemps, gérer les utilisateurs et les postes d'une entreprise voulai
 | Vérifier qu'un poste est « en règle » | Possible avec des outils ou des scripts en plus | Stratégies de conformité (chiffrement, mot de passe, version...) |
 | Bloquer l'accès selon le contexte | Pas natif | Accès conditionnel (selon l'utilisateur, l'appareil, le lieu...) |
 | Travailler hors du bureau | Il faut un VPN pour que l'authentification et les GPO fonctionnent bien | Fonctionne naturellement depuis n'importe où, avec internet |
-| Les outils au quotidien | Console de gestion des stratégies de groupe, « Utilisateurs et ordinateurs Active Directory », `gpresult` | Centres d'administration Entra et Intune, journaux de connexion |
+| Les outils au quotidien | Console de gestion des stratégies de groupe, « Utilisateurs et ordinateurs Active Directory » | Centres d'administration Entra et Intune, journaux de connexion |
 | Les limites | Plus lourd à maintenir, moins adapté aux postes qui ne passent jamais par le bureau | Tous les réglages GPO n'ont pas d'équivalent exact, et il faut des licences par utilisateur |
 
 Et les deux ensemble ? C'est possible : on parle d'environnement « hybride ». Les comptes vivent sur site et sont synchronisés vers le cloud (avec Entra Connect), ce qui permet de faire la transition sans tout casser d'un coup.
@@ -36,29 +36,13 @@ Sur une machine virtuelle Windows Server 2025 (version d'évaluation) :
 5. Une GPO qui interdit l'accès au panneau de configuration, liée à l'unité `Lab`
 6. Une politique de mot de passe plus stricte : 12 caractères minimum, complexité obligatoire
 
-Presque tout a été fait en PowerShell. Voici les commandes, que je peux relire et expliquer ligne par ligne :
-
-```powershell
-Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
-Install-ADDSForest -DomainName lab.local -DomainNetbiosName LAB -InstallDns -SafeModeAdministratorPassword (Read-Host -AsSecureString "Mot de passe de restauration") -Force
-New-ADOrganizationalUnit -Name Lab -Path "DC=lab,DC=local"
-New-ADGroup -Name Support -GroupScope Global -Path "OU=Lab,DC=lab,DC=local"
-New-ADGroup -Name Direction -GroupScope Global -Path "OU=Lab,DC=lab,DC=local"
-New-GPO -Name GPO-Restrictions-Lab
-Set-GPRegistryValue -Name GPO-Restrictions-Lab -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" -ValueName NoControlPanel -Type DWord -Value 1
-New-GPLink -Name GPO-Restrictions-Lab -Target "OU=Lab,DC=lab,DC=local"
-Set-ADDefaultDomainPasswordPolicy -Identity lab.local -MinPasswordLength 12 -ComplexityEnabled $true
-```
-
-Les mots de passe sont saisis à la main quand une commande les demande : ils ne sont écrits dans aucun script, ni ici.
-
 ## Captures d'écran
 
 Voilà ce que ça donne à l'écran, sur le serveur `dc-lab`.
 
-**Les services Active Directory tournent et le domaine existe.** Les cinq services du contrôleur de domaine sont démarrés, et le domaine `lab.local` est au niveau fonctionnel Windows Server 2025.
+**Le serveur est bien un contrôleur de domaine.** Le Gestionnaire de serveur affiche les rôles installés : Active Directory (AD DS), DNS, et les services de fichiers et de stockage.
 
-![Services Active Directory et informations du domaine](captures/01-services-ad-et-domaine.jpg)
+![Gestionnaire de serveur avec les rôles AD DS et DNS](captures/01-gestionnaire-de-serveur.jpg)
 
 **L'unité d'organisation Lab.** Deux utilisateurs de test (Alice côté Support, Bob côté Direction) et les deux groupes de sécurité.
 
@@ -72,16 +56,16 @@ Voilà ce que ça donne à l'écran, sur le serveur `dc-lab`.
 
 ![Paramètres de la GPO](captures/04-gpo-parametres.jpg)
 
-**La politique de mot de passe du domaine.** 12 caractères minimum, complexité obligatoire, expiration au bout de 42 jours.
+**La politique de mot de passe du domaine.** Dans la gestion des stratégies de groupe : 12 caractères minimum, complexité obligatoire, expiration au bout de 42 jours.
 
-![Politique de mot de passe du domaine](captures/05-politique-mot-de-passe.jpg)
+![Politique de mot de passe du domaine](captures/05-politique-de-mot-de-passe.jpg)
 
 ## Ce qui m'a fait réfléchir
 
 - **Le clavier.** Mon clavier est un suisse romand (QWERTZ), mais la console de la machine virtuelle et Windows attendaient de l'AZERTY français. Résultat : ce que je tapais n'était pas ce qui arrivait dans la machine, mots de passe compris. La leçon : toujours tester le clavier dans le Bloc-notes avant de saisir quoi que ce soit d'important.
 - **L'ordre des opérations.** Il faut renommer la machine, la redémarrer, et seulement ensuite la promouvoir en contrôleur de domaine.
 - **L'adresse IP.** Un contrôleur de domaine doit avoir une adresse fixe, choisie en dehors de la plage que distribue la box, pour qu'aucun autre appareil ne la prenne.
-- **La licence d'évaluation.** Windows Server en version d'évaluation doit être activé, sinon il s'arrête tout seul au bout de quelques jours. J'ai vérifié l'état de la licence avec une commande plutôt que de l'espérer.
+- **La licence d'évaluation.** Windows Server en version d'évaluation doit être activé, sinon il s'arrête tout seul au bout de quelques jours. J'ai vérifié l'état de la licence plutôt que de l'espérer.
 
 ## Si on me demande de l'expliquer à voix haute
 
