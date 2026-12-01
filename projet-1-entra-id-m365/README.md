@@ -1,6 +1,6 @@
 # Projet 1 : Entra ID et Microsoft 365
 
-**Où j'en suis :** les utilisateurs, les groupes et les licences sont en place. Il me reste une règle d'accès conditionnel en rapport seul et la réinitialisation de mot de passe. 🚧
+**Où j'en suis :** les utilisateurs, les groupes et les licences sont en place. La règle d'accès conditionnel en rapport seul est créée. Il me reste la réinitialisation de mot de passe. 🚧
 
 ## L'objectif
 
@@ -13,6 +13,7 @@ Comprendre comment on gère les identités d'une petite entreprise dans le cloud
 3. J'ai créé 7 groupes de sécurité et j'y ai mis chacun à sa place.
 4. Chaque utilisateur a une licence Business Premium, attribuée dès sa création.
 5. Les mots de passe sont générés automatiquement et à changer à la première connexion : ils ne sont écrits nulle part.
+6. J'ai créé une règle d'accès conditionnel à moi, CA01, en mode « rapport seul » pour ne bloquer personne : elle exigerait un appareil conforme pour le groupe Support. Elle fera le lien avec le projet 2 (Intune).
 
 | Service (groupe) | Utilisateurs |
 |---|---|
@@ -30,12 +31,11 @@ Pour pouvoir utiliser l'accès conditionnel, il faut désactiver les « paramèt
 
 ## Ce qui reste à faire
 
-- Une règle d'accès conditionnel à moi, en mode « rapport seul » pour ne bloquer personne : exiger un appareil conforme pour le groupe Support. Elle fera le lien avec le projet 2 (Intune).
 - La réinitialisation de mot de passe en libre-service, puis un test.
 
 ## Résultat
 
-Un petit annuaire cloud qui ressemble à une vraie entreprise : 9 comptes (mes 8 utilisateurs de test et mon compte d'administration), 7 groupes et des licences attribuées.
+Un petit annuaire cloud qui ressemble à une vraie entreprise : 9 comptes (mes 8 utilisateurs de test et mon compte d'administration), 7 groupes, des licences attribuées et une règle d'accès conditionnel en rapport seul.
 
 ## Mes galères
 
@@ -57,4 +57,8 @@ Les 7 groupes de sécurité :
 
 ![Groupes de sécurité du lab](captures/02-groupes-de-securite.jpg)
 
-D'autres captures s'ajouteront avec la règle d'accès conditionnel et la réinitialisation de mot de passe.
+Les règles d'accès conditionnel : les 4 règles de Microsoft, activées, et la mienne (CA01) en « rapport seul » :
+
+![Règles d'accès conditionnel du lab](captures/03-regles-acces-conditionnel.jpg)
+
+Une dernière capture s'ajoutera avec la réinitialisation de mot de passe.
