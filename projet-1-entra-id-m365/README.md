@@ -49,11 +49,11 @@ Une licence ne se choisit pas au hasard : c'est elle qui décide de ce qu'on peu
 
 ## Captures d'écran
 
-La liste des utilisateurs, avec leur licence :
+La liste des utilisateurs dans Entra : mes 9 comptes, tous avec leur licence Business Premium :
 
 ![Utilisateurs actifs du lab](captures/01-utilisateurs-actifs.jpg)
 
-Les 7 groupes de sécurité :
+Les groupes dans Entra : les 7 de type « Sécurité » sont ceux de mon lab, les trois autres sont créés par défaut par Microsoft 365 :
 
 ![Groupes de sécurité du lab](captures/02-groupes-de-securite.jpg)
 
