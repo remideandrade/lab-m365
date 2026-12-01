@@ -1,32 +1,60 @@
 # Projet 1 : Entra ID et Microsoft 365
 
-**Où j'en suis :** à venir 🚧. Je lance l'essai gratuit de Microsoft 365 dès que je peux enchaîner plusieurs jours d'affilée, parce qu'il dure 30 jours et que je ne veux pas en perdre un seul.
+**Où j'en suis :** les utilisateurs, les groupes et les licences sont en place. Il me reste une règle d'accès conditionnel en rapport seul et la réinitialisation de mot de passe. 🚧
 
 ## L'objectif
 
 Comprendre comment on gère les identités d'une petite entreprise dans le cloud Microsoft : qui a un compte, qui a le droit de faire quoi, et comment on protège tout ça.
 
-## Ce que je vais faire
+## Ce que j'ai fait
 
-1. Créer le locataire d'essai et me connecter au centre d'administration
-2. Créer 3 utilisateurs de test et 2 groupes (« Support » et « Direction »)
-3. Attribuer des licences
-4. Activer le MFA pour un utilisateur et tester la connexion
-5. Réinitialiser un mot de passe et débloquer un compte
-6. Tester une règle d'accès conditionnel simple, d'abord en mode « rapport seul » pour ne pas me bloquer moi-même
+1. J'ai lancé l'essai gratuit de Microsoft 365 Business Premium (c'est lui qui contient Entra ID P1 et Intune) et j'ai coupé la facturation périodique dès le premier jour : l'essai se termine le 31 décembre 2026, sans aucun débit.
+2. J'ai créé 8 utilisateurs de test pour imiter une petite entreprise : un par service, plus un deuxième au support.
+3. J'ai créé 7 groupes de sécurité et j'y ai mis chacun à sa place.
+4. Chaque utilisateur a une licence Business Premium, attribuée dès sa création.
+5. Les mots de passe sont générés automatiquement et à changer à la première connexion : ils ne sont écrits nulle part.
+
+| Service (groupe) | Utilisateurs |
+|---|---|
+| Support | Alice, Chloé |
+| Direction | Bob |
+| RH | Emma |
+| Informatique | David |
+| Finance | Farid |
+| Commercial | Hugo |
+| Marketing | Inès |
+
+## Ce que j'ai observé sur la sécurité
+
+Pour pouvoir utiliser l'accès conditionnel, il faut désactiver les « paramètres de sécurité par défaut » de Microsoft. Juste après, quatre règles gérées par Microsoft sont apparues, déjà activées : blocage de l'authentification héritée, MFA pour les administrateurs, MFA pour tous les utilisateurs et MFA pour la gestion d'Azure. Je les ai laissées activées, donc le MFA reste imposé à tout le monde, y compris à mes comptes de test.
+
+## Ce qui reste à faire
+
+- Une règle d'accès conditionnel à moi, en mode « rapport seul » pour ne bloquer personne : exiger un appareil conforme pour le groupe Support. Elle fera le lien avec le projet 2 (Intune).
+- La réinitialisation de mot de passe en libre-service, puis un test.
 
 ## Résultat
 
-*À compléter après le lab.*
+Un petit annuaire cloud qui ressemble à une vraie entreprise : 9 comptes (mes 8 utilisateurs de test et mon compte d'administration), 7 groupes et des licences attribuées.
 
 ## Mes galères
 
-*À compléter. Je note tout ce qui ne marche pas du premier coup, c'est souvent le plus utile.*
+- **Le mauvais produit à l'inscription.** La page proposait « Business Standard avec Copilot ». Piège : Business Standard n'a ni Intune ni accès conditionnel, et Copilot est un ajout payant. Il faut choisir Business Premium.
+- **Le MFA que je n'avais pas prévu.** En désactivant les paramètres par défaut, je pensais ne plus avoir de MFA obligatoire. En réalité Microsoft le remplace par ses propres règles, ce qui est plutôt une bonne nouvelle.
+- **La facturation.** Pour ne pas être débité à la fin de l'essai, il faut désactiver la facturation périodique, pas seulement y penser.
 
 ## Ce que j'en retiens
 
-*À compléter.*
+Une licence ne se choisit pas au hasard : c'est elle qui décide de ce qu'on peut faire (ici, Premium pour l'accès conditionnel et Intune). Et quand on retire une protection de base, Microsoft la remplace souvent par des règles plus fines : mieux vaut lire ce qui apparaît avant de se croire sans protection.
 
 ## Captures d'écran
 
-Elles iront dans le dossier `captures/`, avec le domaine, les adresses e-mail et les identifiants floutés.
+La liste des utilisateurs, avec leur licence :
+
+![Utilisateurs actifs du lab](captures/01-utilisateurs-actifs.jpg)
+
+Les 7 groupes de sécurité :
+
+![Groupes de sécurité du lab](captures/02-groupes-de-securite.jpg)
+
+D'autres captures s'ajouteront avec la règle d'accès conditionnel et la réinitialisation de mot de passe.
