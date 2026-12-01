@@ -1,6 +1,6 @@
 # Projet 1 : Entra ID et Microsoft 365
 
-**Où j'en suis :** les utilisateurs, les groupes et les licences sont en place. La règle d'accès conditionnel en rapport seul est créée. Il me reste la réinitialisation de mot de passe. 🚧
+**Où j'en suis :** les utilisateurs, les groupes et les licences sont en place. La règle d'accès conditionnel en rapport seul est créée. La réinitialisation de mot de passe en libre-service est activée pour le groupe Support. Il ne me reste qu'à la tester avec un vrai utilisateur. 🚧
 
 ## L'objectif
 
@@ -14,6 +14,7 @@ Comprendre comment on gère les identités d'une petite entreprise dans le cloud
 4. Chaque utilisateur a une licence Business Premium, attribuée dès sa création.
 5. Les mots de passe sont générés automatiquement et à changer à la première connexion : ils ne sont écrits nulle part.
 6. J'ai créé une règle d'accès conditionnel à moi, CA01, en mode « rapport seul » pour ne bloquer personne : elle exigerait un appareil conforme pour le groupe Support. Elle fera le lien avec le projet 2 (Intune).
+7. J'ai activé la réinitialisation de mot de passe en libre-service pour le groupe Support : Alice et Chloé pourront changer elles-mêmes leur mot de passe sans appeler l'administrateur.
 
 | Service (groupe) | Utilisateurs |
 |---|---|
@@ -31,11 +32,11 @@ Pour pouvoir utiliser l'accès conditionnel, il faut désactiver les « paramèt
 
 ## Ce qui reste à faire
 
-- La réinitialisation de mot de passe en libre-service, puis un test.
+- Tester la réinitialisation de mot de passe avec Alice ou Chloé (elles devront d'abord enregistrer leurs méthodes de vérification).
 
 ## Résultat
 
-Un petit annuaire cloud qui ressemble à une vraie entreprise : 9 comptes (mes 8 utilisateurs de test et mon compte d'administration), 7 groupes, des licences attribuées et une règle d'accès conditionnel en rapport seul.
+Un petit annuaire cloud qui ressemble à une vraie entreprise : 9 comptes (mes 8 utilisateurs de test et mon compte d'administration), 7 groupes, des licences attribuées, une règle d'accès conditionnel en rapport seul et la réinitialisation de mot de passe en libre-service pour le support.
 
 ## Mes galères
 
@@ -61,4 +62,6 @@ Les règles d'accès conditionnel : les 4 règles de Microsoft, activées, et la
 
 ![Règles d'accès conditionnel du lab](captures/03-regles-acces-conditionnel.jpg)
 
-Une dernière capture s'ajoutera avec la réinitialisation de mot de passe.
+La réinitialisation de mot de passe en libre-service, activée pour le groupe Support :
+
+![Réinitialisation de mot de passe en libre-service](captures/04-reinitialisation-mot-de-passe.jpg)
