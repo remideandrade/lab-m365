@@ -1,6 +1,6 @@
 # Projet 1 : Entra ID et Microsoft 365
 
-**Où j'en suis :** les utilisateurs, les groupes et les licences sont en place. La règle d'accès conditionnel en rapport seul est créée. La réinitialisation de mot de passe en libre-service est activée pour le groupe Support. Il ne me reste qu'à la tester avec un vrai utilisateur. 🚧
+**Où j'en suis :** les utilisateurs, les groupes et les licences sont en place. La règle d'accès conditionnel en rapport seul est créée et simulée avec « What If ». La réinitialisation de mot de passe en libre-service est activée pour le groupe Support. Il ne me reste qu'à la tester avec un vrai utilisateur. 🚧
 
 ## L'objectif
 
@@ -15,6 +15,7 @@ Comprendre comment on gère les identités d'une petite entreprise dans le cloud
 5. Les mots de passe sont générés automatiquement et à changer à la première connexion : ils ne sont écrits nulle part.
 6. J'ai créé une règle d'accès conditionnel à moi, CA01, en mode « rapport seul » pour ne bloquer personne : elle exigerait un appareil conforme pour le groupe Support. Elle fera le lien avec le projet 2 (Intune).
 7. J'ai activé la réinitialisation de mot de passe en libre-service pour le groupe Support : Alice et Chloé pourront changer elles-mêmes leur mot de passe sans appeler l'administrateur.
+8. J'ai simulé ma règle CA01 avec l'outil « What If » d'Entra, pour Alice (Windows, navigateur) : la règle s'appliquerait bien et exigerait un appareil conforme, mais en rapport seul elle ne bloque rien. Je n'ai pas pu lire ce que la règle a réellement évalué dans les journaux de connexion : les connexions d'Alice n'y étaient pas encore apparues.
 
 | Service (groupe) | Utilisateurs |
 |---|---|
@@ -65,3 +66,7 @@ Les règles d'accès conditionnel : les 4 règles de Microsoft, activées, et la
 La réinitialisation de mot de passe en libre-service, activée pour le groupe Support :
 
 ![Réinitialisation de mot de passe en libre-service](captures/04-reinitialisation-mot-de-passe.jpg)
+
+La simulation « What If » : pour Alice, ma règle CA01 (en rapport seul) s'appliquerait :
+
+![Simulation What If de CA01](captures/05-simulation-what-if-ca01.jpg)
