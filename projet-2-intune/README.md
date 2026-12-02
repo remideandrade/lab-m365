@@ -24,15 +24,16 @@ Voir comment une entreprise gère ses PC sans domaine Active Directory : le post
 | pc-lab visible dans Entra (joint à Entra, propriétaire Alice, géré par Intune) | ✅ vérifié |
 | pc-lab visible dans Intune (« Géré par Intune », « Entreprise ») | ✅ vérifié |
 | Synchronisation réussie côté Windows, avec la zone « Security » gérée par Intune | ✅ vérifié |
-| VLC installé sur le poste | ⏳ pas encore : Intune ne l'avait pas encore livré |
-| Verrouillage après 600 secondes réellement appliqué | ⏳ pas encore vérifié |
+| VLC installé sur le poste | ⏳ pas encore : environ une heure après sa création, Intune n'avait toujours rien reporté et l'application n'apparaissait pas sur le poste |
+| Verrouillage après 600 secondes réellement appliqué | ⏳ non observé : la session n'était pas verrouillée après plus de 15 minutes d'inactivité. Un redémarrage du poste sera peut-être nécessaire |
+| Ma règle CA01 (rapport seul) cible bien Alice | ✅ vérifié avec l'outil « What If » (voir le [projet 1](../projet-1-entra-id-m365/)) |
 | État de conformité calculé avec ma stratégie | ⏳ pas encore vérifié |
 
 Un piège : avant ma stratégie, le poste s'affichait déjà « Conforme ». C'est normal : sans stratégie, Intune ne vérifie rien et considère l'appareil comme conforme. Ce n'était donc pas une preuve.
 
 ## Mes galères
 
-- **Les portails en trois langues.** Mon compte, Entra et Intune ont chacun leur réglage de langue. Le centre d'administration Microsoft 365 n'applique le français qu'après une reconnexion. Je l'ai évitée : pas de compte de secours, et une reconnexion déclenche le MFA.
+- **Les portails en trois langues.** Mon compte, Entra et Intune ont chacun leur réglage de langue. Le centre d'administration Microsoft 365 est resté en anglais plusieurs heures, puis est passé en français tout seul. J'avais évité de me reconnecter pour le forcer : pas de compte de secours, et une reconnexion déclenche le MFA.
 - **La traduction française d'Intune et d'Entra.** « Gestion des données de référence » désigne en fait le MDM (la gestion des appareils), et le choix s'appelle « Partiel » et non « Certains ». Il m'a fallu un moment pour trouver le bon réglage d'enrôlement.
 - **Le catalogue du Store.** 7-Zip introuvable : j'ai pris VLC.
 - **Le catalogue de paramètres est en anglais.** Je cherchais « inactivité », il fallait « inactivity ».
@@ -46,9 +47,9 @@ Un piège : avant ma stratégie, le poste s'affichait déjà « Conforme ». C'e
 
 ## Ce qu'il me reste à faire
 
-- Vérifier que VLC s'installe et que le verrouillage s'applique, puis compléter le tableau ci-dessus.
+- Redémarrer pc-lab, puis revérifier VLC et le verrouillage. Si VLC n'arrive toujours pas, le déployer autrement (application Win32).
 - Vérifier que ma stratégie de conformité évalue bien le poste.
-- Regarder dans les journaux de connexion ce que ma règle d'accès conditionnel CA01 (en rapport seul) aurait fait avec ce poste.
+- Relire les journaux de connexion d'Alice quand ils seront disponibles, pour voir ce que CA01 a réellement évalué.
 
 ## Captures d'écran
 
