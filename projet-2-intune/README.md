@@ -44,12 +44,12 @@ Un piège : avant ma stratégie, le poste s'affichait déjà « Conforme ». C'e
 - Joindre un PC à Entra ID et l'enrôler dans Intune sont deux choses différentes. L'enrôlement automatique les enchaîne, pour les utilisateurs du groupe choisi.
 - Une stratégie de **conformité** vérifie l'état du poste. Un profil de **configuration** impose un réglage. Ce ne sont pas les mêmes outils.
 - Intune ne livre pas tout instantanément : une application ou un réglage peut mettre du temps à arriver.
-- Mon hypothèse, à confirmer : une stratégie attribuée à un groupe d'**utilisateurs** n'atteint peut-être pas le poste tant que cet utilisateur n'y a pas ouvert de session.
+- Une première hypothèse s'est révélée fausse : j'avais pensé que mes stratégies, attribuées à un groupe d'**utilisateurs**, attendaient que cet utilisateur ouvre une session sur le poste. Alice s'est connectée, et rien n'est arrivé. La cause reste à trouver.
 
 ## Ce qu'il me reste à faire
 
-- Ouvrir une session Windows avec le compte d'Alice (mes stratégies ciblent le groupe d'utilisateurs Support, alors que le poste est ouvert avec un compte local), resynchroniser, puis revérifier VLC, le verrouillage et la conformité.
-- Si les stratégies n'arrivent toujours pas, les attribuer aussi à l'appareil.
+- Comprendre pourquoi mes stratégies n'arrivent pas : même avec une session ouverte au nom d'Alice et une synchronisation réussie, Intune répond « Aucune mise à jour de stratégie ».
+- Essayer de les attribuer aussi à l'appareil (« Tous les appareils », acceptable dans un lab d'un seul poste), puis resynchroniser et revérifier VLC, le verrouillage et la conformité.
 - Vérifier que ma stratégie de conformité évalue bien le poste.
 - Relire les journaux de connexion d'Alice quand ils seront disponibles, pour voir ce que CA01 a réellement évalué.
 
