@@ -24,10 +24,10 @@ Voir comment une entreprise gère ses PC sans domaine Active Directory : le post
 | pc-lab visible dans Entra (joint à Entra, propriétaire Alice, géré par Intune) | ✅ vérifié |
 | pc-lab visible dans Intune (« Géré par Intune », « Entreprise ») | ✅ vérifié |
 | Synchronisation réussie côté Windows, avec la zone « Security » gérée par Intune | ✅ vérifié |
-| VLC installé sur le poste | ⏳ pas encore : environ une heure après sa création, Intune n'avait toujours rien reporté et l'application n'apparaissait pas sur le poste |
-| Verrouillage après 600 secondes réellement appliqué | ⏳ non observé : la session n'était pas verrouillée après plus de 15 minutes d'inactivité. Un redémarrage du poste sera peut-être nécessaire |
+| VLC installé sur le poste | ⏳ en cours : Intune affiche « Applications gérées : En cours : 1 », mais VLC n'est pas encore sur le poste, même après un redémarrage |
+| Verrouillage après 600 secondes réellement appliqué | ⏳ non : le profil n'est pas arrivé sur le poste (Intune indique « Aucune stratégie de configuration d'appareil ») |
 | Ma règle CA01 (rapport seul) cible bien Alice | ✅ vérifié avec l'outil « What If » (voir le [projet 1](../projet-1-entra-id-m365/)) |
-| État de conformité calculé avec ma stratégie | ⏳ pas encore vérifié |
+| État de conformité calculé avec ma stratégie | ⏳ non : le poste n'est évalué que par la stratégie par défaut d'Intune, pas par la mienne |
 
 Un piège : avant ma stratégie, le poste s'affichait déjà « Conforme ». C'est normal : sans stratégie, Intune ne vérifie rien et considère l'appareil comme conforme. Ce n'était donc pas une preuve.
 
@@ -44,10 +44,12 @@ Un piège : avant ma stratégie, le poste s'affichait déjà « Conforme ». C'e
 - Joindre un PC à Entra ID et l'enrôler dans Intune sont deux choses différentes. L'enrôlement automatique les enchaîne, pour les utilisateurs du groupe choisi.
 - Une stratégie de **conformité** vérifie l'état du poste. Un profil de **configuration** impose un réglage. Ce ne sont pas les mêmes outils.
 - Intune ne livre pas tout instantanément : une application ou un réglage peut mettre du temps à arriver.
+- Mon hypothèse, à confirmer : une stratégie attribuée à un groupe d'**utilisateurs** n'atteint peut-être pas le poste tant que cet utilisateur n'y a pas ouvert de session.
 
 ## Ce qu'il me reste à faire
 
-- Redémarrer pc-lab, puis revérifier VLC et le verrouillage. Si VLC n'arrive toujours pas, le déployer autrement (application Win32).
+- Ouvrir une session Windows avec le compte d'Alice (mes stratégies ciblent le groupe d'utilisateurs Support, alors que le poste est ouvert avec un compte local), resynchroniser, puis revérifier VLC, le verrouillage et la conformité.
+- Si les stratégies n'arrivent toujours pas, les attribuer aussi à l'appareil.
 - Vérifier que ma stratégie de conformité évalue bien le poste.
 - Relire les journaux de connexion d'Alice quand ils seront disponibles, pour voir ce que CA01 a réellement évalué.
 
