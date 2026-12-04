@@ -1,71 +1,97 @@
-# Mon lab Microsoft 365, Entra ID et Intune
+# Lab Microsoft 365 · Entra ID · Intune · Active Directory
 
-Salut, moi c'est Rémi 👋
+**TSSR · Administration systèmes et réseaux · Cybersécurité**
 
-Je viens du monde TSSR (technicien systèmes, réseaux et cybersécurité) et je vise un poste en administration systèmes et réseaux, avec une spécialisation en cybersécurité. Ce dépôt, c'est mon terrain d'entraînement : un petit lab monté chez moi, sur mon homelab Proxmox, pour comprendre comment on gère les utilisateurs et les postes de travail aujourd'hui, sur site comme dans le cloud.
+---
 
-Je ne cherche pas à faire joli. Je veux montrer ce que j'ai fait, comment je l'ai fait, et surtout ce qui m'a bloqué, parce que c'est là qu'on apprend le plus.
+## À propos
 
-## Le lab en deux mots
+Lab personnel monté sur un homelab **Proxmox** pour comprendre comment sont gérés les identités et les postes de travail, sur site (Active Directory) et dans le cloud (Entra ID, Intune).
 
-Tout tourne sur un serveur Proxmox à la maison, avec deux machines virtuelles :
+Chaque projet documente ce qui a été réalisé, ce qui a été vérifié et les difficultés rencontrées. Environnement de test uniquement : comptes fictifs, aucune donnée réelle.
 
-| Machine | Rôle | Ce que j'y fais |
-|---|---|---|
-| `dc-lab` | Windows Server 2025 (version d'évaluation) | Un petit Active Directory sur site : domaine, utilisateurs, groupes, GPO |
-| `pc-lab` | Windows 11 Pro | Le poste d'un utilisateur : joint au cloud (Entra ID) et géré avec Intune |
+---
 
-Les deux machines sont isolées dans mon réseau perso, avec des comptes de test. Il n'y a rien de réel dedans.
-
-## Vue d'ensemble
+## Infrastructure
 
 ```mermaid
 flowchart LR
-  subgraph Maison["Homelab Proxmox (chez moi)"]
+  subgraph Maison["Homelab Proxmox"]
     DC["dc-lab<br/>Windows Server 2025<br/>Active Directory lab.local"]
     PC["pc-lab<br/>Windows 11 Pro<br/>joint à Entra ID"]
   end
   subgraph Cloud["Microsoft 365 (essai Business Premium)"]
     ENTRA["Entra ID<br/>utilisateurs, groupes, MFA,<br/>accès conditionnel"]
-    INTUNE["Intune<br/>conformité, applications,<br/>profils de sécurité"]
+    INTUNE["Intune<br/>conformité, profils<br/>de configuration"]
   end
-  PC -- "jonction (compte Alice)" --> ENTRA
+  PC -- "jonction" --> ENTRA
   ENTRA -- "enrôlement automatique" --> INTUNE
-  INTUNE -- "stratégies et applications" --> PC
-  DC -.- |"séparé volontairement : comparatif du projet 3"| ENTRA
+  INTUNE -- "stratégies" --> PC
+  DC -.- |"séparé volontairement"| ENTRA
 ```
 
-Le domaine Active Directory et le cloud ne sont **pas** reliés : je les garde séparés exprès pour pouvoir les comparer (projet 3).
+Le domaine Active Directory et le cloud ne sont pas reliés : ils sont séparés volontairement pour pouvoir être comparés (projet 3).
 
-## Les trois projets
+---
 
-| # | Projet | Où j'en suis |
-|---|---|---|
-| 1 | [Entra ID et Microsoft 365](projet-1-entra-id-m365/) : utilisateurs, groupes, licences, MFA, accès conditionnel | Fait. 9 comptes, 7 groupes, licences, règle d'accès conditionnel en rapport seul (simulée avec « What If »), réinitialisation de mot de passe activée. Il me reste à la tester avec un vrai utilisateur. |
-| 2 | [Intune](projet-2-intune/) : enrôler un poste, conformité, déploiement d'une appli, paramètre de sécurité | Le poste est joint à Entra ID et géré par Intune ; ma stratégie de conformité et mon profil de sécurité se sont appliqués. Le déploiement de VLC a échoué (région du Store) : je cherche une alternative. |
-| 3 | [Active Directory sur site contre Entra ID et Intune](projet-3-ad-vs-cloud/) : un comparatif que je sais expliquer à voix haute | La partie sur site est montée, le comparatif est rédigé. |
+## Compétences
 
-Chaque projet a son dossier et son petit rapport : l'objectif, les étapes, ce qui est vérifié et ce qui ne l'est pas encore, les galères, ce que j'en retiens, et des captures d'écran (sans données sensibles).
-
-## Ce que ce lab me fait travailler
-
-| Compétence | Où |
+| Domaine | Technologies |
 |---|---|
-| Gérer des identités : utilisateurs, groupes de sécurité, licences | Projet 1 |
-| MFA, accès conditionnel, réinitialisation de mot de passe en libre-service | Projet 1 |
-| Gérer un parc de postes : jonction, enrôlement, conformité, applications, profils | Projet 2 |
-| Active Directory, GPO, politique de mot de passe | Projet 3 |
-| Documenter honnêtement : ce qui marche, ce qui reste à vérifier, ce qui a coincé | Tous |
+| **Identité** | Microsoft Entra ID · utilisateurs · groupes de sécurité · licences |
+| **Sécurité** | MFA · accès conditionnel (mode rapport seul, simulation « What If ») · réinitialisation de mot de passe en libre-service |
+| **Gestion de postes** | Microsoft Intune · jonction à Entra ID · enrôlement automatique · stratégies de conformité · profils de configuration |
+| **Sur site** | Windows Server 2025 · Active Directory · GPO · politique de mot de passe |
+| **Virtualisation** | Proxmox VE |
 
-## Pour aller plus loin
+---
 
-- [Glossaire](docs/glossaire.md) : les termes du lab expliqués simplement.
-- [Ce qui a coincé](docs/depannage.md) : les galères rencontrées et comment je les ai contournées.
+## Projets
 
-## Comment je travaille
+### 🔐 Projet 1 : Entra ID et Microsoft 365
 
-Je prends des notes au fur et à mesure et je garde mes erreurs dans les rapports, parce qu'un lab où tout marche du premier coup n'apprend pas grand-chose. Je me fais aussi accompagner par un assistant IA pour avancer et vérifier certaines manips. Ce qui compte pour moi, c'est de comprendre chaque étape assez bien pour la refaire et l'expliquer sans aide.
+> Identités, groupes, licences, MFA et accès conditionnel sur un tenant de test.
 
-## Me retrouver
+- 9 comptes, 7 groupes de sécurité, licences Business Premium
+- MFA imposé par les règles gérées par Microsoft
+- Règle d'accès conditionnel « appareil conforme » pour le groupe Support, en mode rapport seul, simulée avec « What If »
+- Réinitialisation de mot de passe en libre-service activée pour le groupe Support
 
-Le plus simple, c'est LinkedIn (lien à ajouter). Si vous êtes recruteur ou recruteuse et que vous voulez que je vous explique un de ces projets de vive voix, avec grand plaisir !
+📁 [`projet-1-entra-id-m365`](projet-1-entra-id-m365/)
+
+---
+
+### 💻 Projet 2 : Intune
+
+> Gestion d'un poste Windows 11 sans domaine Active Directory.
+
+- Poste joint à Entra ID avec un compte de test, enrôlé automatiquement dans Intune
+- Stratégie de conformité (pare-feu, antivirus, anti-espion) : poste évalué « Conforme »
+- Profil de configuration (verrouillage après 600 secondes d'inactivité) : statut « Réussite »
+
+📁 [`projet-2-intune`](projet-2-intune/)
+
+---
+
+### 🏢 Projet 3 : Active Directory sur site contre Entra ID et Intune
+
+> Un comparatif des deux approches, appuyé sur un domaine monté en lab.
+
+- Domaine `lab.local` : utilisateurs, groupes, GPO
+- Politique de mot de passe
+- Comparatif rédigé
+
+📁 [`projet-3-ad-vs-cloud`](projet-3-ad-vs-cloud/)
+
+---
+
+## Documentation
+
+- 📖 [Glossaire](docs/glossaire.md) : les termes du lab expliqués simplement
+- 🛠️ [Ce qui a coincé](docs/depannage.md) : difficultés rencontrées et solutions
+
+---
+
+## Méthode
+
+Notes prises au fil des manipulations, erreurs conservées dans les rapports. Je me fais accompagner par un assistant IA pour avancer et vérifier certaines manipulations ; chaque étape est refaite et comprise avant d'être documentée.
