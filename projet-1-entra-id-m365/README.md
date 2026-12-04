@@ -1,23 +1,20 @@
 # Projet 1 : Entra ID et Microsoft 365
 
-**Où j'en suis :** les utilisateurs, les groupes et les licences sont en place. La règle d'accès conditionnel en rapport seul est créée et simulée avec « What If ». La réinitialisation de mot de passe en libre-service est activée pour le groupe Support. Il ne me reste qu'à la tester avec un vrai utilisateur. 🚧
+> Identités, groupes, licences, MFA et accès conditionnel sur un tenant de test.
 
-## L'objectif
+---
 
-Comprendre comment on gère les identités d'une petite entreprise dans le cloud Microsoft : qui a un compte, qui a le droit de faire quoi, et comment on protège tout ça.
+## Objectif
 
-## Ce que j'ai fait
+Monter l'annuaire cloud d'une petite entreprise fictive et en sécuriser l'accès : comptes, groupes, licences, authentification multifacteur, accès conditionnel.
 
-1. J'ai lancé l'essai gratuit de Microsoft 365 Business Premium (c'est lui qui contient Entra ID P1 et Intune) et j'ai coupé la facturation périodique dès le premier jour : l'essai se termine le 31 décembre 2026, sans aucun débit.
-2. J'ai créé 8 utilisateurs de test pour imiter une petite entreprise : un par service, plus un deuxième au support.
-3. J'ai créé 7 groupes de sécurité et j'y ai mis chacun à sa place.
-4. Chaque utilisateur a une licence Business Premium, attribuée dès sa création.
-5. Les mots de passe sont générés automatiquement et à changer à la première connexion : ils ne sont écrits nulle part.
-6. J'ai créé une règle d'accès conditionnel à moi, CA01, en mode « rapport seul » pour ne bloquer personne : elle exigerait un appareil conforme pour le groupe Support. Elle fera le lien avec le projet 2 (Intune).
-7. J'ai activé la réinitialisation de mot de passe en libre-service pour le groupe Support : Alice et Chloé pourront changer elles-mêmes leur mot de passe sans appeler l'administrateur.
-8. J'ai simulé ma règle CA01 avec l'outil « What If » d'Entra, pour Alice (Windows, navigateur) : la règle s'appliquerait bien et exigerait un appareil conforme, mais en rapport seul elle ne bloque rien. Je n'ai pas pu lire ce que la règle a réellement évalué dans les journaux de connexion : les connexions d'Alice n'y étaient pas encore apparues.
+## Réalisé
 
-| Service (groupe) | Utilisateurs |
+1. **Tenant** : essai Microsoft 365 Business Premium, qui inclut Entra ID (P1) et Intune.
+2. **Comptes** : 8 utilisateurs de test et 1 compte d'administration, soit 9 comptes. Licence Business Premium attribuée à chacun, mots de passe générés à changer à la première connexion.
+3. **Groupes de sécurité** : 7 groupes, avec leurs membres.
+
+| Groupe | Membres |
 |---|---|
 | Support | Alice, Chloé |
 | Direction | Bob |
@@ -27,46 +24,46 @@ Comprendre comment on gère les identités d'une petite entreprise dans le cloud
 | Commercial | Hugo |
 | Marketing | Inès |
 
-## Ce que j'ai observé sur la sécurité
+4. **MFA** : après la désactivation des paramètres de sécurité par défaut, Microsoft a créé 4 règles d'accès conditionnel (blocage de l'authentification héritée, MFA pour les administrateurs, pour tous les utilisateurs et pour la gestion Azure). Je les ai conservées : chaque utilisateur doit enregistrer le MFA à sa première connexion.
+5. **Règle d'accès conditionnel `CA01`** : exige un appareil conforme pour le groupe Support, en mode **rapport seul** (elle est évaluée mais ne bloque personne).
+6. **Réinitialisation de mot de passe en libre-service** : activée pour le groupe Support.
 
-Pour pouvoir utiliser l'accès conditionnel, il faut désactiver les « paramètres de sécurité par défaut » de Microsoft. Juste après, quatre règles gérées par Microsoft sont apparues, déjà activées : blocage de l'authentification héritée, MFA pour les administrateurs, MFA pour tous les utilisateurs et MFA pour la gestion d'Azure. Je les ai laissées activées, donc le MFA reste imposé à tout le monde, y compris à mes comptes de test.
+## Vérifié
 
-## Ce qui reste à faire
+- Les 9 comptes et les 7 groupes sont visibles dans Entra (captures 1 et 2).
+- La liste des règles d'accès conditionnel montre les 4 règles de Microsoft « Activé » et `CA01` en « Rapport seul » (capture 3).
+- Le portail confirme l'enregistrement de la réinitialisation de mot de passe en libre-service (capture 4).
+- Simulation « What If » pour Alice (Windows, navigateur) : `CA01` s'applique et exige un appareil conforme (capture 5).
 
-- Tester la réinitialisation de mot de passe avec Alice ou Chloé (elles devront d'abord enregistrer leurs méthodes de vérification).
+## Difficultés rencontrées
 
-## Résultat
-
-Un petit annuaire cloud qui ressemble à une vraie entreprise : 9 comptes (mes 8 utilisateurs de test et mon compte d'administration), 7 groupes, des licences attribuées, une règle d'accès conditionnel en rapport seul et la réinitialisation de mot de passe en libre-service pour le support.
-
-## Mes galères
-
-- **Le mauvais produit à l'inscription.** La page proposait « Business Standard avec Copilot ». Piège : Business Standard n'a ni Intune ni accès conditionnel, et Copilot est un ajout payant. Il faut choisir Business Premium.
-- **Le MFA que je n'avais pas prévu.** En désactivant les paramètres par défaut, je pensais ne plus avoir de MFA obligatoire. En réalité Microsoft le remplace par ses propres règles, ce qui est plutôt une bonne nouvelle.
-- **La facturation.** Pour ne pas être débité à la fin de l'essai, il faut désactiver la facturation périodique, pas seulement y penser.
+- L'offre d'essai proposée au départ (Standard avec Copilot) n'inclut ni Intune ni l'accès conditionnel : passage à Business Premium.
+- Le MFA s'est imposé sans que je l'aie demandé, à cause des règles créées par Microsoft.
+- Les portails ont chacun leur réglage de langue.
 
 ## Ce que j'en retiens
 
-Une licence ne se choisit pas au hasard : c'est elle qui décide de ce qu'on peut faire (ici, Premium pour l'accès conditionnel et Intune). Et quand on retire une protection de base, Microsoft la remplace souvent par des règles plus fines : mieux vaut lire ce qui apparaît avant de se croire sans protection.
+- Un groupe de sécurité sert de pivot : licences, accès conditionnel et réinitialisation de mot de passe s'attribuent par groupe.
+- Le mode « rapport seul » permet de tester une règle d'accès conditionnel sans risquer de verrouiller des utilisateurs.
 
 ## Captures d'écran
 
-La liste des utilisateurs dans Entra : mes 9 comptes, tous avec leur licence Business Premium :
+**Utilisateurs**
 
-![Utilisateurs actifs du lab](captures/01-utilisateurs-actifs.jpg)
+![Utilisateurs dans Entra](captures/01-utilisateurs-actifs.jpg)
 
-Les groupes dans Entra : les 7 de type « Sécurité » sont ceux de mon lab, les trois autres sont créés par défaut par Microsoft 365 :
+**Groupes**
 
-![Groupes de sécurité du lab](captures/02-groupes-de-securite.jpg)
+![Groupes dans Entra](captures/02-groupes-de-securite.jpg)
 
-Les règles d'accès conditionnel : les 4 règles de Microsoft, activées, et la mienne (CA01) en « rapport seul » :
+**Règles d'accès conditionnel**
 
-![Règles d'accès conditionnel du lab](captures/03-regles-acces-conditionnel.jpg)
+![Règles d'accès conditionnel](captures/03-regles-acces-conditionnel.jpg)
 
-La réinitialisation de mot de passe en libre-service, activée pour le groupe Support :
+**Réinitialisation de mot de passe en libre-service**
 
 ![Réinitialisation de mot de passe en libre-service](captures/04-reinitialisation-mot-de-passe.jpg)
 
-La simulation « What If » : pour Alice, ma règle CA01 (en rapport seul) s'appliquerait :
+**Simulation « What If » de CA01**
 
 ![Simulation What If de CA01](captures/05-simulation-what-if-ca01.jpg)
