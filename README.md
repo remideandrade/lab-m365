@@ -2,6 +2,8 @@
 
 **TSSR · Administration systèmes et réseaux · Cybersécurité**
 
+🔗 [LinkedIn](https://www.linkedin.com/in/remi-de-andrade/)
+
 ---
 
 ## À propos
