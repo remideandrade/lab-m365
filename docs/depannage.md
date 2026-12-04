@@ -23,8 +23,7 @@ Un lab où tout marche du premier coup n'apprend pas grand-chose. Voici les peti
 | Problème | Ce qui se passait | Ce que j'ai fait |
 |---|---|---|
 | « Conforme » sans stratégie | Mon poste s'affichait conforme avant même que j'aie créé une stratégie de conformité. | J'ai compris que sans stratégie, Intune ne vérifie rien et marque l'appareil conforme. Je ne m'en sers donc pas comme preuve. |
-| Application introuvable | 7-Zip n'existe pas dans le catalogue du Microsoft Store de Intune. | J'ai déployé VLC à la place. |
-| Application pas encore installée | Intune ne livre pas tout de suite. | J'ai forcé une synchronisation, puis je vérifie plus tard au lieu de déclarer la réussite trop tôt. |
+| Informations en retard | La fiche de l'appareil affichait « Aucune stratégie de configuration d'appareil » alors que le rapport du profil indiquait « Réussite ». | Je me fie au rapport propre à chaque stratégie. |
 | Journaux de connexion vides | Les connexions d'Alice n'apparaissaient pas encore dans les journaux, une demi-heure après. | J'ai utilisé l'outil « What If » de l'accès conditionnel, qui simule ce que la règle ferait pour un utilisateur donné. |
 
 ## Le poste de test
