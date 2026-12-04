@@ -1,6 +1,6 @@
 # Projet 3 : Active Directory sur site ou Entra ID et Intune dans le cloud ?
 
-**Où j'en suis :** la partie sur site est montée, avec ses captures d'écran, et le comparatif est rédigé. La partie cloud (projets 1 et 2) viendra le compléter.
+**Où j'en suis :** la partie sur site est montée, avec ses captures d'écran, et le comparatif est rédigé. La partie cloud est documentée dans les projets [1](../projet-1-entra-id-m365/) et [2](../projet-2-intune/).
 
 ## L'idée en deux phrases
 
