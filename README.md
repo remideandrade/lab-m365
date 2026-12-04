@@ -42,7 +42,7 @@ Le domaine Active Directory et le cloud ne sont **pas** reliés : je les garde s
 | # | Projet | Où j'en suis |
 |---|---|---|
 | 1 | [Entra ID et Microsoft 365](projet-1-entra-id-m365/) : utilisateurs, groupes, licences, MFA, accès conditionnel | Fait. 9 comptes, 7 groupes, licences, règle d'accès conditionnel en rapport seul (simulée avec « What If »), réinitialisation de mot de passe activée. Il me reste à la tester avec un vrai utilisateur. |
-| 2 | [Intune](projet-2-intune/) : enrôler un poste, conformité, déploiement d'une appli, paramètre de sécurité | En grande partie fait. Le poste est joint et géré par Intune ; stratégie de conformité, profil de sécurité et application créés. Je vérifie encore leurs effets sur le poste. |
+| 2 | [Intune](projet-2-intune/) : enrôler un poste, conformité, déploiement d'une appli, paramètre de sécurité | Le poste est joint à Entra ID et géré par Intune ; ma stratégie de conformité et mon profil de sécurité se sont appliqués. Le déploiement de VLC a échoué (région du Store) : je cherche une alternative. |
 | 3 | [Active Directory sur site contre Entra ID et Intune](projet-3-ad-vs-cloud/) : un comparatif que je sais expliquer à voix haute | La partie sur site est montée, le comparatif est rédigé. |
 
 Chaque projet a son dossier et son petit rapport : l'objectif, les étapes, ce qui est vérifié et ce qui ne l'est pas encore, les galères, ce que j'en retiens, et des captures d'écran (sans données sensibles).
